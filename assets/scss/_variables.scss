@@ -1,0 +1,49 @@
+// ==============================================================================
+// FarmaSalud — Variables de Personalización Oficial de Bootstrap 5.3 (Sass)
+// ==============================================================================
+
+// 1. Paleta de Colores de Marca (Tokens Clave)
+$primary: #de0055;             // Rojo insignia / Frambuesa clínico
+$primary-hover: #b80045;
+$primary-subtle: #ffdef2;      // Blush / Blanco contraste suave
+$dark: #111116;                // Negro tinta editorial
+$success: #00a86b;             // Verde médico de stock y WhatsApp
+$warning: #e6a100;             // Dorado de promociones y turnos 24h
+$danger: #de0055;              // Urgencias clínicas (alineado a marca)
+$body-bg: #fffbfd;             // Fondo cálido ultra suave
+$body-color: #272733;          // Contraste óptimo de lectura
+
+// 2. Mapeo del Sistema de Colores de Bootstrap 5.3
+$theme-colors: (
+  "primary": $primary,
+  "secondary": #6c757d,
+  "success": $success,
+  "info": #0dcaf0,
+  "warning": $warning,
+  "danger": $danger,
+  "light": #f8f9fa,
+  "dark": $dark
+);
+
+// 3. Colores sutiles de Bootstrap 5.3 (Color Modes & Nuanced Colors)
+$primary-text-emphasis: #7a002e;
+$primary-bg-subtle: #ffdef2;
+$primary-border-subtle: #f5d4e7;
+
+$success-text-emphasis: #005a39;
+$success-bg-subtle: #e6f7f0;
+$success-border-subtle: #a3e5c9;
+
+$warning-text-emphasis: #664600;
+$warning-bg-subtle: #fff8e6;
+$warning-border-subtle: #ffdf94;
+
+// 4. Tipografía y Enlaces
+$font-family-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$link-color: $primary;
+$link-hover-color: $primary-hover;
+
+// 5. Bordes y Formas
+$border-radius: 0.75rem;
+$border-radius-lg: 1.25rem;
+$border-radius-pill: 50rem;

@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    container_name: land-far-web
+    ports:
+      - "8888:80"
+    volumes:
+      - ./:/var/www/html
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+// ==============================================================================
+// FarmaSalud — Compilador Principal Bootstrap 5.3 con Sass
+// ==============================================================================
+
+// 1. Funciones de Bootstrap
+// @import "node_modules/bootstrap/scss/functions";
+
+// 2. Importar variables personalizadas de FarmaSalud
+@import "variables";
+
+// 3. Importar resto de Bootstrap (o módulos requeridos)
+// @import "node_modules/bootstrap/scss/variables";
+// @import "node_modules/bootstrap/scss/variables-dark";
+// @import "node_modules/bootstrap/scss/maps";
+// @import "node_modules/bootstrap/scss/mixins";
+// @import "node_modules/bootstrap/scss/root";
+// @import "node_modules/bootstrap/scss/bootstrap";

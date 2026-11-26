@@ -1,0 +1,8 @@
+.git
+.gitignore
+.agents
+Dockerfile
+docker-compose.yml
+README.md
+DESIGN.md
+PRODUCT.md

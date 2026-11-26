@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$pageTitle = 'Catálogo de Productos - FarmaSalud';
+$pageTitle = 'Catálogo de Productos - Farmacia Bernedo';
 $pageDescription = 'Medicamentos, dermocosmética y suplementos con búsqueda instantánea y asesoría farmacéutica.';
 $baseDir = '../';
 $activePage = 'products';
@@ -34,11 +34,11 @@ require_once __DIR__ . '/../shared/header.php';
     <div class="mb-4">
         <small class="text-muted fw-semibold d-block mb-2">Búsqueda rápida por síntoma o necesidad:</small>
         <div class="d-flex flex-wrap gap-2">
-            <span class="quick-tag" data-query="Paracetamol"><i class="bi bi-capsule text-danger"></i> Dolor de cabeza</span>
-            <span class="quick-tag" data-query="Ibuprofeno"><i class="bi bi-heart-pulse text-danger"></i> Fiebre e inflamación</span>
-            <span class="quick-tag" data-query="Vitamina C"><i class="bi bi-lightning text-danger"></i> Gripe y defensas</span>
-            <span class="quick-tag" data-query="Protector Solar"><i class="bi bi-sun text-danger"></i> Cuidado solar</span>
-            <span class="quick-tag" data-query="Tensiómetro"><i class="bi bi-speedometer2 text-danger"></i> Presión arterial</span>
+            <span class="quick-tag" data-query="Paracetamol"><i class="bi bi-capsule"></i> Dolor de cabeza</span>
+            <span class="quick-tag" data-query="Ibuprofeno"><i class="bi bi-heart-pulse"></i> Fiebre e inflamación</span>
+            <span class="quick-tag" data-query="Vitamina C"><i class="bi bi-lightning"></i> Gripe y defensas</span>
+            <span class="quick-tag" data-query="Protector Solar"><i class="bi bi-sun"></i> Cuidado solar</span>
+            <span class="quick-tag" data-query="Tensiómetro"><i class="bi bi-speedometer2"></i> Presión arterial</span>
         </div>
     </div>
 

@@ -3,12 +3,63 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initScrollReveal();
+    initFloatingWhatsappVisibility();
     initQuickQuote();
     initNewsletter();
     initContactForm();
     initProductCatalog();
     initQuickFilterTags();
 });
+
+/**
+ * Oculta el botón flotante de WhatsApp cuando el usuario llega al footer
+ */
+function initFloatingWhatsappVisibility() {
+    const floatBtn = document.getElementById('floatingWhatsappBtn');
+    const footer = document.getElementById('siteFooter');
+    if (!floatBtn || !footer || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            floatBtn.classList.toggle('is-hidden', entry.isIntersecting);
+        });
+    }, {
+        threshold: 0.05
+    });
+
+    observer.observe(footer);
+}
+
+/**
+ * Carga perezosa visual al scrollear (Scroll Reveal con IntersectionObserver)
+ */
+function initScrollReveal() {
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+            setTimeout(() => {
+                el.classList.add('is-visible');
+            }, delay);
+            obs.unobserve(el);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    items.forEach(el => observer.observe(el));
+}
 
 /**
  * Toast Helper Suave
@@ -235,8 +286,9 @@ function initProductCatalog() {
                     </div>
                     <h5 class="fw-bold mb-2">No encontramos ese producto exacto</h5>
                     <p class="text-muted small mb-3">¿Tienes la receta médica o buscas un genérico equivalente?</p>
-                    <a href="https://wa.me/59170000000?text=Hola,%20no%20encontré%20un%20producto%20en%20el%20catálogo,%20¿pueden%20ayudarme?" 
+                    <a href="https://web.whatsapp.com/send?phone=59176160999&text=Hola%20Farmacia%20Bernedo,%20no%20encontr%C3%A9%20un%20producto%20en%20el%20cat%C3%A1logo,%20%C2%BFpueden%20ayudarme%3F" 
                        target="_blank" 
+                       rel="noopener noreferrer"
                        class="btn btn-primary rounded-pill px-4 btn-sm">
                         <i class="bi bi-whatsapp me-1"></i> Consultar a un Farmacéutico
                     </a>
@@ -262,8 +314,9 @@ function initProductCatalog() {
                     <p class="small text-muted mb-3 flex-grow-1">${item.description}</p>
                     <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
                         <span class="fs-5 fw-bold text-primary">${item.currency} ${Number(item.price).toFixed(2)}</span>
-                        <a href="https://wa.me/59170000000?text=Hola,%20quisiera%20pedir%20${encodeURIComponent(item.name)}" 
+                        <a href="https://web.whatsapp.com/send?phone=59176160999&text=Hola%20Farmacia%20Bernedo,%20quisiera%20pedir%20${encodeURIComponent(item.name)}" 
                            target="_blank" 
+                           rel="noopener noreferrer"
                            class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                             <i class="bi bi-whatsapp me-1"></i> Pedir
                         </a>
